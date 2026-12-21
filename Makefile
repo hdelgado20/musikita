@@ -4,6 +4,14 @@ endif
 
 include $(DEVKITARM)/3ds_rules
 
+# Usar siempre el compilador de devkitPro: el del sistema no conoce -march=mpcore
+CC := $(DEVKITARM)/bin/arm-none-eabi-gcc
+export PATH := $(DEVKITPRO)/tools/bin:$(PATH)
+
+ifeq ($(wildcard $(CC)),)
+$(error "No encuentro $(CC). Revisa que devkitARM este instalado")
+endif
+
 TARGET          := MiAlbum
 APP_TITLE       := $(shell sed -n 's/^.define ALBUM_TITLE *"\(.*\)"/\1/p' source/album.h)
 APP_AUTHOR      := $(shell sed -n 's/^.define ALBUM_ARTIST *"\(.*\)"/\1/p' source/album.h)
