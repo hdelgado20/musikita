@@ -20,18 +20,18 @@ typedef struct {
 } Track;
 
 static const Track TRACKS[] = {
-    { "Cowboys From Hell",  "01.wav" },
-    { "Primal Concrete Sledge",  "02.wav" },
-    { "Psycho Holiday", "03.wav" },
-    { "Heresy", "04.wav" },
-    { "Cemetery Gates", "05.wav" },
-    { "Domination", "06.wav" },
-    { "Shattered", "07.wav" },
-    { "Clash With Reality", "08.wav" },
-    { "Medicine Man", "09.wav" },
-    { "Message In Blood", "10.wav" },
-    { "The Sleep", "11.wav" },
-    { "The Art Of Shredding", "12.wav" },
+    { "Cowboys From Hell",  "01.mp3" },
+    { "Primal Concrete Sledge",  "02.mp3" },
+    { "Psycho Holiday", "03.mp3" },
+    { "Heresy", "04.mp3" },
+    { "Cemetery Gates", "05.mp3" },
+    { "Domination", "06.mp3" },
+    { "Shattered", "07.mp3" },
+    { "Clash With Reality", "08.mp3" },
+    { "Medicine Man", "09.mp3" },
+    { "Message In Blood", "10.mp3" },
+    { "The Sleep", "11.mp3" },
+    { "The Art Of Shredding", "12.mp3" },
 };
 
 #define NUM_TRACKS ((int)(sizeof(TRACKS) / sizeof(TRACKS[0])))
