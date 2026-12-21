@@ -1,0 +1,29 @@
+name: Compilar MiAlbum (.3dsx)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkitarm:latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar herramientas
+        run: |
+          dkp-pacman -Sy --noconfirm 3ds-dev
+          apt-get update
+          apt-get install -y imagemagick curl
+
+      - name: Compilar
+        run: make
+
+      - name: Subir resultado
+        uses: actions/upload-artifact@v4
+        with:
+          name: MiAlbum
+          path: |
+            MiAlbum.3dsx
+            assets/banner.png
