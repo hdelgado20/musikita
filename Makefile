@@ -17,7 +17,7 @@ APP_TITLE       := $(shell sed -n 's/^.define ALBUM_TITLE *"\(.*\)"/\1/p' source
 APP_AUTHOR      := $(shell sed -n 's/^.define ALBUM_ARTIST *"\(.*\)"/\1/p' source/album.h)
 APP_DESCRIPTION := Reproductor de mi album
 BUILD           := build
-ARCH            := -march=mpcore -mfloat-abi=hard -mtp=soft
+ARCH            := -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft
 CTRULIB         := $(DEVKITPRO)/libctru
 CFLAGS          := -g -Wall -O2 -mword-relocations -ffunction-sections $(ARCH) -I$(CTRULIB)/include
 LDFLAGS         := -specs=3dsx.specs $(ARCH) -L$(CTRULIB)/lib
