@@ -13,9 +13,12 @@ jobs:
 
       - name: Instalar herramientas
         run: |
-          dkp-pacman -Sy --noconfirm 3ds-dev
           apt-get update
           apt-get install -y imagemagick curl
+          export PATH="$DEVKITPRO/tools/bin:$PATH"
+          if ! command -v 3dsxtool >/dev/null 2>&1 || ! command -v smdhtool >/dev/null 2>&1; then
+            dkp-pacman -S --noconfirm 3dstools
+          fi
 
       - name: Compilar
         run: make
